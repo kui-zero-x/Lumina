@@ -6,7 +6,6 @@
 #include "Defines.h"
 #include "Export.h"
 #include "Version.h"
-#include "Types.h"
 #include "BuildConfig.h"
 
 

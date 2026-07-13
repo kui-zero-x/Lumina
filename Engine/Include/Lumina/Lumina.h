@@ -10,10 +10,8 @@
 #include "Core/Utilities/Timer/Timer.h"				// Timer
 #include "Core/Utilities/FileSystem/FileSystem.h"	// FileSystem
 #include "Core/Utilities/Path/Path.h"				// Path
-
-
-// Runtime
 /* Application */
-#include "Runtime/Application/Application.h"		// Application
-#include "Runtime/Application/EntryPoint.h"			// EntryPoint
-#include "Runtime/Layer/Layer.h"					// Layer
+#include "Core/Application/Application.h"		// Application
+#include "Core/Application/EntryPoint.h"			// EntryPoint
+/* Layer */
+#include "Core/Layer/Layer.h"					// Layer
