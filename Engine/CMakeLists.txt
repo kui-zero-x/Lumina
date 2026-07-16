@@ -23,18 +23,19 @@ target_sources(Engine
     # Core/Application
     "include/Lumina/Core/Application/EntryPoint.h" 
     "include/Lumina/Core/Application/Application.h"             "src/Core/Application/Application.cpp" 
-    # Core/Events
-    "include/Lumina/Core/Events/Event.h" 
-    "include/Lumina/Core/Events/EventDispatcher.h" 
-    "include/Lumina/Core/Events/ApplicationEvent.h" 
+    # Core/Event
+    "include/Lumina/Core/Event/Event.h" 
+    "include/Lumina/Core/Event/EventDispatcher.h" 
+    "include/Lumina/Core/Event/ApplicationEvent.h" 
     # Core/Layer
     "include/Lumina/Core/Layer/Layer.h"                         "src/Core/Layer/Layer.cpp" 
     "include/Lumina/Core/Layer/LayerStack.h"                    "src/Core/Layer/LayerStack.cpp"
-
-    # Platform/Window
-    "include/Lumina/Platform/Window/Window.h"                   "src/Platform/Window/Window.cpp" 
-    "include/Lumina/Platform/Window/GLFWWindow.h"               "src/Platform/Window/GLFWWindow.cpp" 
-  )
+    # Core/Window
+    "include/Lumina/Core/Window/Window.h"                       "src/Core/Window/Window.cpp"
+    
+    # Platform/Windows/GLFW
+    "include/Lumina/Platform/Windows/GLFW/GLFWWindow.h"         "src/Platform/Windows/GLFW/GLFWWindow.cpp" 
+   "include/Lumina/Core/Event/KeyEvent.h" "include/Lumina/Core/Event/MouseEvent.h" "include/Lumina/Core/Input/KeyCode.h" "include/Lumina/Core/Input/MouseCode.h" "include/Lumina/Core/Input/CursorMode.h" "include/Lumina/Core/Input/Input.h" "src/Core/Input/Input.cpp" "src/Platform/Windows/GLFW/GLFWInput.cpp" "include/Lumina/Core/Window/WindowMode.h")
 
 ## 设置头文件目录
 target_include_directories(Engine  ## Engine 自己需要这个目录，任何链接 Engine 的项目也需要这个目录。

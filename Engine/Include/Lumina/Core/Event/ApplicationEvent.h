@@ -22,8 +22,8 @@ namespace Lumina
     {
     public:
         WindowResizeEvent(
-            int width,
-            int height)
+            unsigned int width,
+            unsigned int height)
             :
             m_Width(width),
             m_Height(height)
@@ -49,8 +49,8 @@ namespace Lumina
         )
 
     private:
-        int m_Width;
-        int m_Height;
+        unsigned int m_Width;
+        unsigned int m_Height;
     };
 
     class WindowFocusEvent : public Event
@@ -108,6 +108,31 @@ namespace Lumina
     private:
         int m_X;
         int m_Y;
+    };
+
+    class WindowContentScaleEvent : public Event
+    {
+    public:
+        WindowContentScaleEvent(
+            float xScale,
+            float yScale)
+            :
+            m_XScale(xScale),
+            m_YScale(yScale)
+        {
+        }
+
+        LM_EVENT_NAME(WindowContentScale)
+
+        LM_EVENT_CLASS_TYPE(WindowContentScale)
+
+        LM_EVENT_CLASS_CATEGORY(
+            EventCategoryApplication
+        )
+
+    private:
+        float m_XScale;
+        float m_YScale;
     };
 
 }

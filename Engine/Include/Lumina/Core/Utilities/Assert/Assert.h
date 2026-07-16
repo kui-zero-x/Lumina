@@ -4,9 +4,9 @@
 
 // 跨平台
 #ifdef _MSC_VER
-#define LM_BREAK() __debugbreak()
+    #define LM_BREAK() __debugbreak()
 #else
-#define LM_BREAK() __builtin_trap()
+    #define LM_BREAK() __builtin_trap()
 #endif
 
 // 全局断言宏

@@ -4,9 +4,9 @@
 #include "../../Core/Utilities/Log/Log.h"
 #include "../../Core/Utilities/Time/Time.h"
 #include "../../Core/Utilities/Assert/Assert.h"
-#include "../../Platform/Window/Window.h"
-#include "../../Core/Events/ApplicationEvent.h"
-#include "../../Core/Events/EventDispatcher.h"
+#include "../../Core/Window/Window.h"
+#include "../../Core/Event/ApplicationEvent.h"
+#include "../../Core/Event/EventDispatcher.h"
 #include "../../Core/Layer/LayerStack.h"
 
 namespace Lumina {
@@ -36,6 +36,22 @@ namespace Lumina {
         static Application& Get() { return *s_Instance; };
 
         const ApplicationSpecification& GetSpecification() const { return m_Specification; };
+
+        const Window& GetWindow() const { return *m_Window; };
+
+    private:
+
+        bool OnWindowClose(WindowCloseEvent& event);
+
+        bool OnWindowResize(WindowResizeEvent& event);
+
+        bool OnWindowMoved(WindowMovedEvent& event);
+
+        bool OnWindowFocus(WindowFocusEvent& event);
+
+        bool OnWindowLostFocus(WindowLostFocusEvent& event);
+
+        bool OnWindowContentScale(WindowContentScaleEvent& event);
 
     private:
         static Application* s_Instance; // Application µ¥Àý

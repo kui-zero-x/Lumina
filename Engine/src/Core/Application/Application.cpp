@@ -18,7 +18,7 @@ namespace Lumina {
 		// Window
 		m_Window = Window::Create(specification.Window);
 		m_Window->SetEventCallback(
-			LM_BIND_EVENT_FN(Application::OnEvent)); // 将 Application::OnEvent 设置给 GLFWWindow -> m_EventCallback
+			LM_BIND_EVENT_FN(Application::OnEvent)); // 将 Application::OnEvent 设置给 m_Window.m_Data.EventCallback
 
 		// success init log
 		LM_CORE_INFO("Lumina Initialized");
@@ -60,15 +60,26 @@ namespace Lumina {
 	{
 		EventDispatcher dispatcher(event);
 		
-		// Application 处理 Engine 级事件
+		// Engine Events
 		dispatcher.Dispatch<WindowCloseEvent>(
-			[this](WindowCloseEvent&)
-			{
-				Close();
-				return true;
-			});
+			LM_BIND_EVENT_FN(Application::OnWindowClose));
 
-		// Layer 处理 Gameplay / Editor 事件
+		dispatcher.Dispatch<WindowResizeEvent>(
+			LM_BIND_EVENT_FN(Application::OnWindowResize));
+
+		dispatcher.Dispatch<WindowMovedEvent>(
+			LM_BIND_EVENT_FN(Application::OnWindowMoved));
+
+		dispatcher.Dispatch<WindowFocusEvent>(
+			LM_BIND_EVENT_FN(Application::OnWindowFocus));
+
+		dispatcher.Dispatch<WindowLostFocusEvent>(
+			LM_BIND_EVENT_FN(Application::OnWindowLostFocus));
+
+		dispatcher.Dispatch<WindowContentScaleEvent>(
+			LM_BIND_EVENT_FN(Application::OnWindowContentScale));
+
+		// Dispatch to Layers (Top -> Bottom)
 		for (auto it = m_LayerStack.end();
 			it != m_LayerStack.begin();)
 		{
@@ -89,4 +100,41 @@ namespace Lumina {
 		m_LayerStack.PushOverlay(overlay);
 	}
 
+	bool Application::OnWindowClose(WindowCloseEvent& event)
+	{
+		Close();
+		return true;
+	}
+
+	bool Application::OnWindowResize(WindowResizeEvent& event)
+	{
+		// TODO:
+		// Renderer::OnWindowResize(event.GetWidth(), event.GetHeight());
+
+		return false;
+	}
+
+	bool Application::OnWindowMoved(WindowMovedEvent& event)
+	{
+		return false;
+	}
+
+	bool Application::OnWindowFocus(WindowFocusEvent& event)
+	{
+		return false;
+	}
+
+	bool Application::OnWindowLostFocus(WindowLostFocusEvent& event)
+	{
+		return false;
+	}
+
+	bool Application::OnWindowContentScale(WindowContentScaleEvent& event)
+	{
+		// TODO:
+		// Renderer::OnContentScaleChanged(event.GetScale());
+		// ImGuiLayer::OnContentScaleChanged(...);
+
+		return false;
+	}
 }

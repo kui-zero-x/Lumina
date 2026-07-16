@@ -12,6 +12,7 @@ namespace Lumina
         WindowFocus,
         WindowLostFocus,
         WindowMoved,
+        WindowContentScale,
 
         // Keyboard
         KeyPressed,
