@@ -78,6 +78,7 @@ namespace Lumina
 
         SetWindowMode(m_Data.Mode);// Window Mode
 
+
         glfwMakeContextCurrent(m_Window);
 
         glfwSwapInterval(m_Data.VSync ? 1 : 0); // Swap Interval (VSync)
@@ -178,7 +179,7 @@ namespace Lumina
 
 
         // Layer Evnet
-        /* 键盘事件 */
+        /* 键盘事件 { KeyPressedEvent, KeyReleasedEvent, KeyPressedEvent(repeat) } */
         glfwSetKeyCallback(
             m_Window,
             [](GLFWwindow* window,
@@ -227,7 +228,7 @@ namespace Lumina
                 }
             });
 
-        /* 字符输入事件（以后 ImGui、文本输入都会用到） */
+        /* 字符输入事件（以后 ImGui、文本输入都会用到） { KeyTypedEvent } */
         glfwSetCharCallback(
             m_Window,
             [](GLFWwindow* window,
@@ -242,7 +243,7 @@ namespace Lumina
                 instance->m_Data.EventCallback(event);
             });
 
-        /* 鼠标移动事件 */
+        /* 鼠标移动事件 { MouseMovedEvent } */
         glfwSetCursorPosCallback(
             m_Window,
             [](GLFWwindow* window,
@@ -258,7 +259,7 @@ namespace Lumina
                 instance->m_Data.EventCallback(event);
             });
 
-        /* 鼠标按钮事件 */
+        /* 鼠标按钮事件 { MouseButtonPressedEvent, MouseButtonReleasedEvent } */
         glfwSetMouseButtonCallback(
             m_Window,
             [](GLFWwindow* window,
@@ -294,7 +295,7 @@ namespace Lumina
                 }
             });
 
-        /* 鼠标滚轮事件 */
+        /* 鼠标滚轮事件 { MouseScrolledEvent } */
         glfwSetScrollCallback(
             m_Window,
             [](GLFWwindow* window,
@@ -325,7 +326,7 @@ namespace Lumina
     void GLFWWindow::OnUpdate()
     {
         glfwPollEvents();
-        glfwSwapBuffers(m_Window);
+        //glfwSwapBuffers(m_Window);
     }
 
     int GLFWWindow::GetWidth() const
@@ -395,8 +396,7 @@ namespace Lumina
         return m_Window;
     }
 
-    void GLFWWindow::SetEventCallback(
-        const EventCallbackFn& callback)
+    void GLFWWindow::SetEventCallback(const EventCallbackFn& callback)
     {
         m_Data.EventCallback = callback;
     }

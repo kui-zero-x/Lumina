@@ -2,7 +2,8 @@
   "name": "lumina",
   "version": "1.0.0",
   "dependencies": [
-    "spdlog", 
-    "glfw3"
+    "spdlog",
+    "glfw3",
+    "glad"
   ]
 }

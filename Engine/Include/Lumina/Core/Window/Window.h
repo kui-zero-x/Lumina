@@ -60,11 +60,9 @@ namespace Lumina
 
         virtual void* GetNativeWindow() const = 0;
 
-        virtual void SetEventCallback(
-            const EventCallbackFn& callback) = 0;
+        virtual void SetEventCallback(const EventCallbackFn& callback) = 0;
 
-        static std::unique_ptr<Window> Create(
-            const WindowSpecification& windowSpec = WindowSpecification());
+        static std::unique_ptr<Window> Create(const WindowSpecification& windowSpec = WindowSpecification());
     };
 
 }

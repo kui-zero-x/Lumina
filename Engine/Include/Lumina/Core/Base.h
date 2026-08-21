@@ -7,6 +7,7 @@
 #include "Export.h"
 #include "Version.h"
 #include "BuildConfig.h"
+#include "EnumFlags.h"
 
 
 #include <functional>

@@ -28,8 +28,7 @@ namespace Lumina
 
         void* GetNativeWindow() const override;
 
-        void SetEventCallback(
-            const EventCallbackFn& callback) override;
+        void SetEventCallback(const EventCallbackFn& callback) override;
 
     private:
         void Init(const WindowSpecification& windowSpec);

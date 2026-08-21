@@ -17,8 +17,13 @@ namespace Lumina {
 
 		// Window
 		m_Window = Window::Create(specification.Window);
-		m_Window->SetEventCallback(
-			LM_BIND_EVENT_FN(Application::OnEvent)); // 将 Application::OnEvent 设置给 m_Window.m_Data.EventCallback
+		m_Window->SetEventCallback(LM_BIND_EVENT_FN(Application::OnEvent)); // 将 Application::OnEvent 设置给 m_Window.m_Data.EventCallback
+
+		// Renderer Init
+		Renderer::Init(m_Window.get());
+
+		// Layer
+		PushLayer(new TriangleLayer());
 
 		// success init log
 		LM_CORE_INFO("Lumina Initialized");
@@ -26,7 +31,10 @@ namespace Lumina {
 
 	Application::~Application() 
 	{
-		LM_CORE_ASSERT(s_Instance == this, "already destoryed !");
+		LM_CORE_ASSERT(s_Instance == this, "Application already destoryed!");
+
+		// Renderer Shutdown
+		Renderer::Shutdown();
 
 		s_Instance = nullptr;
 	}
@@ -45,11 +53,15 @@ namespace Lumina {
 
 			float dt = Time::GetDeltaTime();
 
+			Renderer::BeginFrame();
+
 			// Layer Update
 			for (Layer* layer : m_LayerStack)
 			{
 				layer->OnUpdate(dt);
 			}
+
+			Renderer::EndFrame();
 
 			// Window Update
 			m_Window->OnUpdate();
@@ -108,9 +120,7 @@ namespace Lumina {
 
 	bool Application::OnWindowResize(WindowResizeEvent& event)
 	{
-		// TODO:
-		// Renderer::OnWindowResize(event.GetWidth(), event.GetHeight());
-
+		Renderer::OnWindowResize(event.GetWidth(), event.GetHeight());
 		return false;
 	}
 
@@ -137,4 +147,5 @@ namespace Lumina {
 
 		return false;
 	}
+
 }

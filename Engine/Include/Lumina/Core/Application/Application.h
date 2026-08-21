@@ -9,6 +9,11 @@
 #include "../../Core/Event/EventDispatcher.h"
 #include "../../Core/Layer/LayerStack.h"
 
+#include "../../Renderer/Renderer.h"
+
+// Test
+#include "../../../../Test/Render/TriangleLayer.h" /* Render Triangle */
+
 namespace Lumina {
 
     struct ApplicationSpecification

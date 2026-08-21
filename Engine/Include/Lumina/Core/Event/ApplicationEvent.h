@@ -30,12 +30,12 @@ namespace Lumina
         {
         }
 
-        int GetWidth() const
+        unsigned int GetWidth() const
         {
             return m_Width;
         }
 
-        int GetHeight() const
+        unsigned int GetHeight() const
         {
             return m_Height;
         }
