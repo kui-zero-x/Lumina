@@ -10,9 +10,7 @@
 #include "../../Core/Layer/LayerStack.h"
 
 #include "../../Renderer/Renderer.h"
-
-// Test
-#include "../../../../Test/Render/TriangleLayer.h" /* Render Triangle */
+#include <memory>
 
 namespace Lumina {
 
@@ -34,9 +32,9 @@ namespace Lumina {
 
         void OnEvent(Event& event);
 
-        void PushLayer(Layer* layer);
+        void PushLayer(std::unique_ptr<Layer> layer);
 
-        void PushOverlay(Layer* overlay);
+        void PushOverlay(std::unique_ptr<Layer> overlay);
 
         static Application& Get() { return *s_Instance; };
 
@@ -49,6 +47,8 @@ namespace Lumina {
         bool OnWindowClose(WindowCloseEvent& event);
 
         bool OnWindowResize(WindowResizeEvent& event);
+
+        bool OnWindowFramebufferResize(WindowFramebufferResizeEvent& event);
 
         bool OnWindowMoved(WindowMovedEvent& event);
 

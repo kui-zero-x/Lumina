@@ -1,4 +1,6 @@
 #include "SandboxLayer.h"
+#include "TriangleLayer.h"
+#include <memory>
 
 class SandboxApp : public Lumina::Application
 {
@@ -10,7 +12,8 @@ public:
             Lumina::FileSystem::GetWorkingDirectory().parent_path().parent_path(),
             {});
 
-        PushLayer(new SandboxLayer());
+        PushLayer(std::make_unique<Lumina::TriangleLayer>());
+        PushLayer(std::make_unique<SandboxLayer>());
 
         LM_CLIENT_INFO("Sandbox Started");
     }

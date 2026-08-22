@@ -14,10 +14,6 @@ namespace Lumina
 
         ~OpenGLFrameBuffer() override;
 
-        void Bind() override;
-
-        void Unbind() override;
-
         void Resize(unsigned int width, unsigned int height) override;
 
         const FrameBufferDesc& GetDescription() const override;

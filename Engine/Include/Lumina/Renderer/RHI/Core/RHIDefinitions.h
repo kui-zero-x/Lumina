@@ -14,6 +14,7 @@ namespace Lumina
     class RHIShader;
     class RHITexture;
     class RHIFrameBuffer;
+    class RHIRenderPass;
     class DescriptorBinding;
 
     struct VertexAttribute
@@ -93,8 +94,6 @@ namespace Lumina
 
     struct RenderPassDesc
     {
-        RHIFrameBuffer* Target = nullptr;
-
         bool ClearColor = true;
 
         bool ClearDepth = true;
@@ -108,6 +107,13 @@ namespace Lumina
         };
 
         float ClearDepthValue = 1.0f;
+    };
+
+    struct RenderPassBeginInfo
+    {
+        RHIRenderPass* RenderPass = nullptr;
+
+        RHIFrameBuffer* Target = nullptr;
     };
 
     struct FrameBufferDesc

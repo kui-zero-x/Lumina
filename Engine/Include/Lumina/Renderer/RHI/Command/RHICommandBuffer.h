@@ -1,4 +1,5 @@
 #pragma once
+#include "../Core/RHIDefinitions.h"
 #include <memory>
 
 namespace Lumina
@@ -20,7 +21,7 @@ namespace Lumina
 
         virtual void End() = 0;
 
-        virtual void BeginRenderPass(RHIRenderPass* renderPass) = 0;
+        virtual void BeginRenderPass(const RenderPassBeginInfo& beginInfo) = 0;
 
         virtual void EndRenderPass() = 0;
 

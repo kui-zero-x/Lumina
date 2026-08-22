@@ -32,17 +32,6 @@ namespace Lumina
         }
     }
 
-    void OpenGLFrameBuffer::Bind()
-    {
-        LM_GL_CALL(glBindFramebuffer(GL_FRAMEBUFFER, m_FrameBuffer));
-    }
-
-
-    void OpenGLFrameBuffer::Unbind()
-    {
-        LM_GL_CALL(glBindFramebuffer(GL_FRAMEBUFFER, 0));
-    }
-
     void OpenGLFrameBuffer::Resize(unsigned int width, unsigned int height)
     {
         m_Description.Height = height;
@@ -53,8 +42,6 @@ namespace Lumina
             // TODO Attachments::Resize
         }
 
-        glViewport(0, 0, width, height);
-        LM_GL_CHECK()
     }
 
     const FrameBufferDesc&OpenGLFrameBuffer::GetDescription() const

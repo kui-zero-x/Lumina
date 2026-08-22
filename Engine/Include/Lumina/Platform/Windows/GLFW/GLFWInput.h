@@ -6,12 +6,18 @@
 
 #include <utility>
 
+struct GLFWwindow;
+
 namespace Lumina
 {
 
 	class GLFWInput
 	{
 	public:
+		static void Initialize(void* nativeWindow);
+
+		static void Shutdown();
+
 		static bool IsKeyPressed(KeyCode key);
 
 		static bool IsMouseButtonPressed(MouseCode button);
@@ -27,8 +33,9 @@ namespace Lumina
 		static CursorMode GetCursorMode();
 
 	private:
-		static void* GetNativeWindow();
+		static GLFWwindow* GetWindow();
 
+		static GLFWwindow* s_Window;
 		static CursorMode s_CursorMode;
 	};
 

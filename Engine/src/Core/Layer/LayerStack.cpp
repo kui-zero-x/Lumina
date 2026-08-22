@@ -1,63 +1,71 @@
 #include "Lumina/Core/Layer/LayerStack.h"
+#include <algorithm>
 
 namespace Lumina
 {
     LayerStack::~LayerStack()
     {
-        for (Layer* layer : m_Layers)
-        {
-            layer->OnDetach();
-            delete layer;
-        }
+        Clear();
     }
 
-    void LayerStack::PushLayer(Layer* layer)
+    void LayerStack::PushLayer(std::unique_ptr<Layer> layer)
     {
-        m_Layers.emplace(
-            m_Layers.begin() + m_LayerInsertIndex,
-            layer);
+        if (!layer)
+            return;
 
+        Layer* instance = layer.get();
+        m_Layers.emplace(m_Layers.begin() + m_LayerInsertIndex, std::move(layer));
         ++m_LayerInsertIndex;
-
-        layer->OnAttach();
+        instance->OnAttach();
     }
 
-    void LayerStack::PushOverlay(Layer* overlay)
+    void LayerStack::PushOverlay(std::unique_ptr<Layer> overlay)
     {
-        m_Layers.emplace_back(overlay);
+        if (!overlay)
+            return;
 
-        overlay->OnAttach();
+        Layer* instance = overlay.get();
+        m_Layers.emplace_back(std::move(overlay));
+        instance->OnAttach();
     }
 
-    void LayerStack::PopLayer(Layer* layer)
+    std::unique_ptr<Layer> LayerStack::PopLayer(Layer* layer)
     {
-        auto it = std::find( 
-            m_Layers.begin(),
-            m_Layers.begin() + m_LayerInsertIndex,
-            layer);
+        auto end = m_Layers.begin() + m_LayerInsertIndex;
+        auto it = std::find_if(m_Layers.begin(), end,
+            [layer](const std::unique_ptr<Layer>& candidate) { return candidate.get() == layer; });
 
-        if (it != m_Layers.begin() + m_LayerInsertIndex) // 判断是否找到，std::find(first, last, value) 没找到时永远返回搜索区间的结束位置 last
-        {
-            layer->OnDetach();
+        if (it == end)
+            return nullptr;
 
-            m_Layers.erase(it);
-
-            --m_LayerInsertIndex;
-        }
+        (*it)->OnDetach();
+        std::unique_ptr<Layer> removed = std::move(*it);
+        m_Layers.erase(it);
+        --m_LayerInsertIndex;
+        return removed;
     }
 
-    void LayerStack::PopOverlay(Layer* overlay)
+    std::unique_ptr<Layer> LayerStack::PopOverlay(Layer* overlay)
     {
-        auto it = std::find(
-            m_Layers.begin() + m_LayerInsertIndex,
-            m_Layers.end(),
-            overlay);
+        auto begin = m_Layers.begin() + m_LayerInsertIndex;
+        auto it = std::find_if(begin, m_Layers.end(),
+            [overlay](const std::unique_ptr<Layer>& candidate) { return candidate.get() == overlay; });
 
-        if (it != m_Layers.end())
-        {
-            overlay->OnDetach();
+        if (it == m_Layers.end())
+            return nullptr;
 
-            m_Layers.erase(it);
-        }
+        (*it)->OnDetach();
+        std::unique_ptr<Layer> removed = std::move(*it);
+        m_Layers.erase(it);
+        return removed;
+    }
+
+    void LayerStack::Clear()
+    {
+        for (auto it = m_Layers.rbegin(); it != m_Layers.rend(); ++it)
+            (*it)->OnDetach();
+
+        m_Layers.clear();
+        m_LayerInsertIndex = 0;
     }
 }

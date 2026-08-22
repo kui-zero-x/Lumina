@@ -14,7 +14,7 @@ namespace Lumina
     {
         DescriptorLayoutDesc desc = m_Layout->GetDesc();
 
-        // 根据 DescriptorLayout 初始化 m_Resources 所有 kay-value：binding -> DescriptorResource  
+        // 根据 DescriptorLayout 初始化 m_Resources 所有 kay-value：binding -> DescriptorResource
         for (auto& ele : desc.Bindings)
         {
             DescriptorResource res{ ele.Type, nullptr, nullptr, nullptr };
@@ -37,7 +37,7 @@ namespace Lumina
         m_Resources[binding].Sampler = sampler;
     }
 
-    void OpenGLDescriptor::Bind()
+    void OpenGLDescriptor::BindResources()
     {
         for (auto& [binding, resource] : m_Resources)
         {

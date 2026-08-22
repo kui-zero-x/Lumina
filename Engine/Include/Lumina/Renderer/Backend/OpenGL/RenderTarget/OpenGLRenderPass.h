@@ -11,10 +11,6 @@ namespace Lumina
         explicit OpenGLRenderPass(const RenderPassDesc& desc);
         ~OpenGLRenderPass() override = default;
 
-        void Begin() override;
-
-        void End() override;
-
         const RenderPassDesc& GetDescription() const override;
 
     private:

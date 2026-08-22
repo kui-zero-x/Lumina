@@ -22,7 +22,9 @@ namespace Lumina
 
     void GLFWWindow::Init(const WindowSpecification& windowSpec)
     {
+        WindowMode requestedMode = windowSpec.Mode;
         m_Data = WindowData(windowSpec);
+        m_Data.Mode = WindowMode::Windowed;
 
         // Initialize GLFW
         if (!s_GLFWInitialized)
@@ -33,12 +35,11 @@ namespace Lumina
 
 
         // GLFW Window Hints
-        /* 后续如果支持 OpenGL 版本：
-        *  glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
-        *  glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);
-        *  glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE); 
-        */
+        glfwDefaultWindowHints();
         glfwWindowHint(GLFW_CLIENT_API, GLFW_OPENGL_API);
+        glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
+        glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 5);
+        glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
 
         // Create Window
@@ -58,7 +59,8 @@ namespace Lumina
 
 
         // Create Graphics Context
-
+        glfwMakeContextCurrent(m_Window);
+        glfwSwapInterval(m_Data.VSync ? 1 : 0);
 
         // DPI Scale
         {
@@ -75,13 +77,8 @@ namespace Lumina
         }
 
         SetCallbacks(); // Register GLFW Callbacks
-
-        SetWindowMode(m_Data.Mode);// Window Mode
-
-
-        glfwMakeContextCurrent(m_Window);
-
-        glfwSwapInterval(m_Data.VSync ? 1 : 0); // Swap Interval (VSync)
+        SetWindowMode(requestedMode); // Window Mode
+        glfwGetFramebufferSize(m_Window, &m_Data.FramebufferWidth, &m_Data.FramebufferHeight);
     }
 
     void GLFWWindow::SetCallbacks()
@@ -120,6 +117,19 @@ namespace Lumina
                     width,
                     height);
 
+                instance->m_Data.EventCallback(event);
+            });
+
+        /* Framebuffer 像素尺寸变化 */
+        glfwSetFramebufferSizeCallback(
+            m_Window,
+            [](GLFWwindow* window, int width, int height)
+            {
+                GLFWWindow* instance = static_cast<GLFWWindow*>(glfwGetWindowUserPointer(window));
+                instance->m_Data.FramebufferWidth = width;
+                instance->m_Data.FramebufferHeight = height;
+
+                WindowFramebufferResizeEvent event(static_cast<unsigned int>(width), static_cast<unsigned int>(height));
                 instance->m_Data.EventCallback(event);
             });
 
@@ -337,6 +347,16 @@ namespace Lumina
     int GLFWWindow::GetHeight() const
     {
         return m_Data.Height;
+    }
+
+    int GLFWWindow::GetFramebufferWidth() const
+    {
+        return m_Data.FramebufferWidth;
+    }
+
+    int GLFWWindow::GetFramebufferHeight() const
+    {
+        return m_Data.FramebufferHeight;
     }
 
     void GLFWWindow::SetWindowMode(WindowMode mode)

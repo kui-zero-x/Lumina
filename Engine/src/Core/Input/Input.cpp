@@ -1,5 +1,6 @@
 #include "Lumina/Core/Input/Input.h"
 #include "Lumina/Core/Platform.h"
+#include "Lumina/Core/Window/Window.h"
 
 #if LM_PLATFORM_WINDOWS
 	#include "Lumina/Platform/Windows/GLFW/GLFWInput.h"
@@ -7,6 +8,19 @@
 
 namespace Lumina
 {
+	void Input::Initialize(Window& window)
+	{
+		#if LM_PLATFORM_WINDOWS
+			GLFWInput::Initialize(window.GetNativeWindow());
+		#endif
+	}
+
+	void Input::Shutdown()
+	{
+		#if LM_PLATFORM_WINDOWS
+			GLFWInput::Shutdown();
+		#endif
+	}
 
 	bool Input::IsKeyPressed(KeyCode key)
 	{

@@ -8,6 +8,7 @@
 namespace Lumina
 {
     class RHIDescriptorLayout;
+    class OpenGLCommandBuffer;
 
     class OpenGLDescriptor final : public RHIDescriptor
     {
@@ -24,14 +25,16 @@ namespace Lumina
         void SetSampler(unsigned int binding, const std::shared_ptr<RHISampler>& sampler) override;
 
 
-        void Bind() override;
-
         const std::shared_ptr<RHIDescriptorLayout>& GetLayout() const
         {
             return m_Layout;
         }
 
     private:
+        friend class OpenGLCommandBuffer;
+
+        void BindResources();
+
         struct DescriptorResource
         {
             DescriptorType Type = DescriptorType::None;

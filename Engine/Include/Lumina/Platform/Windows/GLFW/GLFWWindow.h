@@ -15,6 +15,8 @@ namespace Lumina
 
         int GetWidth() const override;
         int GetHeight() const override;
+        int GetFramebufferWidth() const override;
+        int GetFramebufferHeight() const override;
 
         void SetWindowMode(WindowMode mode) override;
         WindowMode GetWindowMode() const override;
@@ -48,13 +50,15 @@ namespace Lumina
             std::string Title;
             int Width;
             int Height;
+            int FramebufferWidth;
+            int FramebufferHeight;
             bool VSync;
 
             float DPIScale = 1.0f;
 
             WindowMode Mode;
 
-            EventCallbackFn EventCallback;
+            EventCallbackFn EventCallback = [](Event&) {};
 
             // 切换窗口模式前，保存窗口状态：Windowed -> Borderless/Fullscreen
             int WindowPosX = 100;
@@ -69,6 +73,8 @@ namespace Lumina
                 : Title(windowSpec.Title),
                   Width(windowSpec.Width),
                   Height(windowSpec.Height),
+                  FramebufferWidth(windowSpec.Width),
+                  FramebufferHeight(windowSpec.Height),
                   VSync(windowSpec.VSync),
                   Mode(windowSpec.Mode)
             {

@@ -18,8 +18,7 @@ namespace Lumina
         {
             if (m_Event.GetEventType() == T::GetStaticType())
             {
-                m_Event.Handled =
-                    function(static_cast<T&>(m_Event));
+                m_Event.Handled = function(static_cast<T&>(m_Event)) || m_Event.Handled;
 
                 return true;
             }

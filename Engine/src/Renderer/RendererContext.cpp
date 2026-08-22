@@ -24,8 +24,8 @@ namespace Lumina
 
         SwapChainDesc desc{};
         desc.WindowHandle = window->GetNativeWindow();
-        desc.Height = window->GetHeight();
-        desc.Width = window->GetWidth();
+        desc.Height = window->GetFramebufferHeight();
+        desc.Width = window->GetFramebufferWidth();
 
         s_SwapChain = s_RHIContext->CreateSwapChain(desc);
 

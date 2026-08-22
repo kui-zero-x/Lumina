@@ -8,10 +8,15 @@
 
 namespace Lumina
 {
+    class Window;
 
 	class Input
 	{
 	public:
+		static void Initialize(Window& window);
+
+		static void Shutdown();
+
 		static bool IsKeyPressed(KeyCode key);
 
 		static bool IsMouseButtonPressed(MouseCode button);

@@ -10,6 +10,8 @@ namespace Lumina
     public:
         static void Init(Window* window);
 
+        static void WaitIdle();
+
         static void Shutdown();
 
         static void BeginFrame();
@@ -17,7 +19,7 @@ namespace Lumina
         static void EndFrame();
 
         // Event
-        static void OnWindowResize(unsigned int width, unsigned int height);
+        static void OnFramebufferResize(unsigned int width, unsigned int height);
     };
 
 }

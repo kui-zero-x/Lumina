@@ -1,5 +1,6 @@
 #include "Lumina/Renderer/Backend/OpenGL/Command/OpenGLCommandBuffer.h"
 #include "Lumina/Renderer/Backend/OpenGL/RenderTarget/OpenGLRenderPass.h"
+#include "Lumina/Renderer/Backend/OpenGL/RenderTarget/OpenGLFrameBuffer.h"
 #include "Lumina/Renderer/Backend/OpenGL/Pipeline/OpenGLPipelineState.h"
 #include "Lumina/Renderer/Backend/OpenGL/Pipeline/OpenGLDescriptor.h"
 #include "Lumina/Renderer/Backend/OpenGL/Resource/OpenGLBuffer.h"
@@ -31,23 +32,45 @@ namespace Lumina
         m_CurrentDescriptor.reset();
 	}
 
-    void OpenGLCommandBuffer::BeginRenderPass(RHIRenderPass* renderPass)
+    void OpenGLCommandBuffer::BeginRenderPass(const RenderPassBeginInfo& beginInfo)
     {
-        auto* pass = static_cast<OpenGLRenderPass*>(renderPass);
+        LM_CORE_ASSERT(beginInfo.RenderPass, "RenderPass is null.");
+        LM_CORE_ASSERT(beginInfo.Target, "RenderPass target is null.");
+        LM_CORE_ASSERT(!m_CurrentRenderPass, "A RenderPass is already active.");
+
+        auto* pass = static_cast<OpenGLRenderPass*>(beginInfo.RenderPass);
+        auto* framebuffer = static_cast<OpenGLFrameBuffer*>(beginInfo.Target);
+        const RenderPassDesc& passDesc = pass->GetDescription();
+        const FrameBufferDesc& framebufferDesc = framebuffer->GetDescription();
+
+        LM_GL_CALL(glBindFramebuffer(GL_FRAMEBUFFER, framebuffer->GetHandle()));
+        LM_GL_CALL(glViewport(0, 0, framebufferDesc.Width, framebufferDesc.Height));
+
+        GLbitfield clearMask = 0;
+
+        if (passDesc.ClearColor)
+        {
+            LM_GL_CALL(glClearColor(passDesc.ClearColorValue[0], passDesc.ClearColorValue[1],
+                passDesc.ClearColorValue[2], passDesc.ClearColorValue[3]));
+            clearMask |= GL_COLOR_BUFFER_BIT;
+        }
+
+        if (passDesc.ClearDepth)
+        {
+            LM_GL_CALL(glClearDepth(passDesc.ClearDepthValue));
+            clearMask |= GL_DEPTH_BUFFER_BIT;
+        }
+
+        if (clearMask != 0)
+            LM_GL_CALL(glClear(clearMask));
 
         m_CurrentRenderPass = pass;
-
-        pass->Begin();
     }
 
     void OpenGLCommandBuffer::EndRenderPass()
     {
         if (m_CurrentRenderPass)
-        {
-            m_CurrentRenderPass->End();
-
             m_CurrentRenderPass = nullptr;
-        }
     }
 
     void OpenGLCommandBuffer::BindPipeline(RHIPipelineState* pipeline)
@@ -72,7 +95,10 @@ namespace Lumina
 
     void OpenGLCommandBuffer::BindDescriptor(const std::shared_ptr<RHIDescriptor>& descriptor)
     {
-        descriptor->Bind();
+        LM_CORE_ASSERT(descriptor, "Descriptor is null.");
+
+        auto glDescriptor = std::static_pointer_cast<OpenGLDescriptor>(descriptor);
+        glDescriptor->BindResources();
 
         m_CurrentDescriptor = descriptor;
     }

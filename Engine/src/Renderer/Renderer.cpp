@@ -3,6 +3,7 @@
 #include "Lumina/Renderer/RenderCommand.h"
 #include "Lumina/Renderer/RHI/RenderTarget/RHISwapChain.h"
 #include "Lumina/Renderer/RHI/Core/RHIContext.h"
+#include "Lumina/Renderer/RHI/Core/RHIDevice.h"
 
 namespace Lumina
 {
@@ -10,13 +11,21 @@ namespace Lumina
     void Renderer::Init(Window* window)
     {
         RendererContext::Init(window);
-
         RenderCommand::Init();
     }
 
     void Renderer::Shutdown()
     {
+        RenderCommand::Shutdown();
         RendererContext::Shutdown();
+    }
+
+    void Renderer::WaitIdle()
+    {
+        RHIDevice* device = RendererContext::GetDevice();
+
+        if (device)
+            device->WaitIdle();
     }
 
     void Renderer::BeginFrame()
@@ -35,7 +44,7 @@ namespace Lumina
         RendererContext::GetSwapChain()->Present();
     }
 
-    void Renderer::OnWindowResize(unsigned int width, unsigned int height)
+    void Renderer::OnFramebufferResize(unsigned int width, unsigned int height)
     {
         if (width == 0 || height == 0)
             return;

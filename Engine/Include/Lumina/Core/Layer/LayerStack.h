@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Layer.h"
+#include <memory>
 #include <vector>
 
 namespace Lumina
@@ -12,20 +13,22 @@ namespace Lumina
         LayerStack() = default;
         ~LayerStack();
 
-        void PushLayer(Layer* layer);
+        void PushLayer(std::unique_ptr<Layer> layer);
 
-        void PushOverlay(Layer* overlay);
+        void PushOverlay(std::unique_ptr<Layer> overlay);
 
-        void PopLayer(Layer* layer);
+        std::unique_ptr<Layer> PopLayer(Layer* layer);
 
-        void PopOverlay(Layer* overlay);
+        std::unique_ptr<Layer> PopOverlay(Layer* overlay);
+
+        void Clear();
 
         auto begin() { return m_Layers.begin(); }
 
         auto end() { return m_Layers.end(); }
 
     private:
-        std::vector<Layer*> m_Layers;
+        std::vector<std::unique_ptr<Layer>> m_Layers;
 
         int m_LayerInsertIndex = 0;
     };

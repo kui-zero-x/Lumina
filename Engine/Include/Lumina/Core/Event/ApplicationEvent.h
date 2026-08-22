@@ -53,6 +53,26 @@ namespace Lumina
         unsigned int m_Height;
     };
 
+    class WindowFramebufferResizeEvent : public Event
+    {
+    public:
+        WindowFramebufferResizeEvent(unsigned int width, unsigned int height)
+            : m_Width(width), m_Height(height)
+        {
+        }
+
+        unsigned int GetWidth() const { return m_Width; }
+        unsigned int GetHeight() const { return m_Height; }
+
+        LM_EVENT_NAME(WindowFramebufferResize)
+        LM_EVENT_CLASS_TYPE(WindowFramebufferResize)
+        LM_EVENT_CLASS_CATEGORY(EventCategoryApplication)
+
+    private:
+        unsigned int m_Width;
+        unsigned int m_Height;
+    };
+
     class WindowFocusEvent : public Event
     {
     public:
@@ -121,6 +141,9 @@ namespace Lumina
             m_YScale(yScale)
         {
         }
+
+        float GetXScale() const { return m_XScale; }
+        float GetYScale() const { return m_YScale; }
 
         LM_EVENT_NAME(WindowContentScale)
 

@@ -20,7 +20,7 @@ namespace Lumina
 
         void End() override;
 
-        void BeginRenderPass(RHIRenderPass* renderPass) override;
+        void BeginRenderPass(const RenderPassBeginInfo& beginInfo) override;
 
         void EndRenderPass() override;
 

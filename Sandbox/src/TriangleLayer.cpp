@@ -144,7 +144,6 @@ namespace Lumina
         // RenderPass
         {
             RenderPassDesc desc;
-            desc.Target = RendererContext::GetSwapChain()->GetBackBuffer();
             desc.ClearColor = true;
             desc.ClearDepth = true;
             desc.ClearColorValue[0] = 0.05f;
@@ -160,7 +159,11 @@ namespace Lumina
 
     void TriangleLayer::OnUpdate(float dt)
     {
-        RenderCommand::BeginRenderPass(m_RenderPass.get());
+        RenderPassBeginInfo beginInfo;
+        beginInfo.RenderPass = m_RenderPass.get();
+        beginInfo.Target = RendererContext::GetSwapChain()->GetBackBuffer();
+
+        RenderCommand::BeginRenderPass(beginInfo);
 
         RenderCommand::BindPipeline(m_PipelineState.get());
         RenderCommand::BindVertexArray(m_VertexArray.get());

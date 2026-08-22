@@ -9,6 +9,7 @@ namespace Lumina
         // Window
         WindowClose,
         WindowResize,
+        WindowFramebufferResize,
         WindowFocus,
         WindowLostFocus,
         WindowMoved,

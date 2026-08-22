@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RHI/Core/RHIDefinitions.h"
 #include <memory>
 
 namespace Lumina
@@ -18,11 +19,13 @@ namespace Lumina
     public:
         static void Init();
 
+        static void Shutdown();
+
         static void Begin();
 
         static void End();
 
-        static void BeginRenderPass(RHIRenderPass* renderPass);
+        static void BeginRenderPass(const RenderPassBeginInfo& beginInfo);
 
         static void EndRenderPass();
 

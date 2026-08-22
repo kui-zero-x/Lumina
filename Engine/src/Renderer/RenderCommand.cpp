@@ -14,6 +14,11 @@ namespace Lumina
         s_CommandBuffer = RendererContext::GetDevice()->CreateCommandBuffer();
     }
 
+    void RenderCommand::Shutdown()
+    {
+        s_CommandBuffer.reset();
+    }
+
     void RenderCommand::Begin()
     {
         s_CommandBuffer->Begin();
@@ -24,9 +29,9 @@ namespace Lumina
         s_CommandBuffer->End();
     }
 
-    void RenderCommand::BeginRenderPass(RHIRenderPass* renderPass)
+    void RenderCommand::BeginRenderPass(const RenderPassBeginInfo& beginInfo)
     {
-        s_CommandBuffer->BeginRenderPass(renderPass);
+        s_CommandBuffer->BeginRenderPass(beginInfo);
     }
 
     void RenderCommand::EndRenderPass()

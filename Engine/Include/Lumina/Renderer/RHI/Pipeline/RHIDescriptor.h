@@ -18,8 +18,6 @@ namespace Lumina
         virtual void SetTexture(unsigned int binding, const std::shared_ptr<RHITexture>& texture) = 0;
 
         virtual void SetSampler(unsigned int binding, const std::shared_ptr<RHISampler>& sampler) = 0;
-
-        virtual void Bind() = 0;
     };
 
 }

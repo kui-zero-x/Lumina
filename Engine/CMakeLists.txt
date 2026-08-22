@@ -117,10 +117,7 @@ target_sources(Engine
     ## Renderer/Backend/OpenGL/Debug
     "include/Lumina/Renderer/Backend/OpenGL/Debug/OpenGLError.h"                "src/Renderer/Backend/OpenGL/Debug/OpenGLError.cpp" 
     "include/Lumina/Renderer/Backend/OpenGL/Debug/OpenGLDebug.h"                "src/Renderer/Backend/OpenGL/Debug/OpenGLDebug.cpp" 
-    "include/Lumina/Renderer/Backend/OpenGL/Debug/OpenGLDebugMacros.h"
-
-    ## Test
-    "Test/Render/TriangleLayer.h" "Test/Render/TriangleLayer.cpp")
+    "include/Lumina/Renderer/Backend/OpenGL/Debug/OpenGLDebugMacros.h")
 
 ## 设置头文件目录
 target_include_directories(Engine  ## Engine 自己需要这个目录，任何链接 Engine 的项目也需要这个目录。

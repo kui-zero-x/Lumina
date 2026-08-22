@@ -1,23 +1,34 @@
 #include "Lumina/Platform/Windows/GLFW/GLFWInput.h"
-#include "Lumina/Core/Application/Application.h"
+#include "Lumina/Core/Utilities/Assert/Assert.h"
 
 #include <GLFW/glfw3.h>
 
 namespace Lumina
 {
+	GLFWwindow* GLFWInput::s_Window = nullptr;
 	CursorMode GLFWInput::s_CursorMode = CursorMode::Normal;
 
-	void* GLFWInput::GetNativeWindow()
+	void GLFWInput::Initialize(void* nativeWindow)
 	{
-		return Application::Get()
-			.GetWindow()
-			.GetNativeWindow();
+		LM_CORE_ASSERT(nativeWindow, "GLFWInput requires a valid native window.");
+		s_Window = static_cast<GLFWwindow*>(nativeWindow);
+	}
+
+	void GLFWInput::Shutdown()
+	{
+		s_Window = nullptr;
+		s_CursorMode = CursorMode::Normal;
+	}
+
+	GLFWwindow* GLFWInput::GetWindow()
+	{
+		LM_CORE_ASSERT(s_Window, "GLFWInput is not initialized.");
+		return s_Window;
 	}
 
 	bool GLFWInput::IsKeyPressed(KeyCode key)
 	{
-		GLFWwindow* window =
-			static_cast<GLFWwindow*>(GetNativeWindow());
+		GLFWwindow* window = GetWindow();
 
 		auto state =
 			glfwGetKey(
@@ -30,8 +41,7 @@ namespace Lumina
 
 	bool GLFWInput::IsMouseButtonPressed(MouseCode button)
 	{
-		GLFWwindow* window =
-			static_cast<GLFWwindow*>(GetNativeWindow());
+		GLFWwindow* window = GetWindow();
 
 		auto state =
 			glfwGetMouseButton(
@@ -58,8 +68,7 @@ namespace Lumina
 
 	std::pair<double, double> GLFWInput::GetMousePosition()
 	{
-		GLFWwindow* window =
-			static_cast<GLFWwindow*>(GetNativeWindow());
+		GLFWwindow* window = GetWindow();
 
 		double x;
 		double y;
@@ -75,8 +84,7 @@ namespace Lumina
 
 	void GLFWInput::SetCursorMode(CursorMode mode)
 	{
-		GLFWwindow* window =
-			static_cast<GLFWwindow*>(GetNativeWindow());
+		GLFWwindow* window = GetWindow();
 
 		switch (mode)
 		{
