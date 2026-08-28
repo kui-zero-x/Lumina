@@ -24,6 +24,8 @@ namespace Lumina
 
         void EndRenderPass() override;
 
+        void ResourceBarrier(std::span<const ResourceBarrierDesc> barriers) override;
+
         void BindPipeline(RHIPipelineState* pipeline) override;
 
         void BindVertexArray(RHIVertexArray* vertexArray) override;

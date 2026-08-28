@@ -48,16 +48,16 @@ namespace Lumina
 
         GLbitfield clearMask = 0;
 
-        if (passDesc.ClearColor)
+        if (passDesc.ColorAttachment.LoadOp == AttachmentLoadOp::Clear)
         {
-            LM_GL_CALL(glClearColor(passDesc.ClearColorValue[0], passDesc.ClearColorValue[1],
-                passDesc.ClearColorValue[2], passDesc.ClearColorValue[3]));
+            const float* clearColor = passDesc.ColorAttachment.ClearColorValue;
+            LM_GL_CALL(glClearColor(clearColor[0], clearColor[1], clearColor[2], clearColor[3]));
             clearMask |= GL_COLOR_BUFFER_BIT;
         }
 
-        if (passDesc.ClearDepth)
+        if (passDesc.DepthAttachment.LoadOp == AttachmentLoadOp::Clear)
         {
-            LM_GL_CALL(glClearDepth(passDesc.ClearDepthValue));
+            LM_GL_CALL(glClearDepth(passDesc.DepthAttachment.ClearDepthValue));
             clearMask |= GL_DEPTH_BUFFER_BIT;
         }
 
@@ -69,8 +69,35 @@ namespace Lumina
 
     void OpenGLCommandBuffer::EndRenderPass()
     {
+        // OpenGL is allowed to preserve attachments whose StoreOp is DontCare.
+        // We intentionally avoid glInvalidateFramebuffer here until profiling
+        // demonstrates that the hint is useful for the reference backend.
         if (m_CurrentRenderPass)
             m_CurrentRenderPass = nullptr;
+    }
+
+    void OpenGLCommandBuffer::ResourceBarrier(std::span<const ResourceBarrierDesc> barriers)
+    {
+        LM_CORE_ASSERT(!m_CurrentRenderPass,
+            "Resource barriers must be emitted between render passes.");
+
+        for (const ResourceBarrierDesc& barrier : barriers)
+        {
+            LM_CORE_ASSERT(barrier.Target, "Resource barrier target is null.");
+            LM_CORE_ASSERT(barrier.After != ResourceUsage::Undefined,
+                "A resource cannot transition back to Undefined usage.");
+
+            if (barrier.Before == barrier.After)
+                continue;
+
+            // OpenGL preserves command issue order for the usages currently in
+            // Lumina v1-M4. A completed framebuffer write is visible to a later
+            // texture fetch in a different render pass, so adding
+            // glMemoryBarrier here would not provide the Vulkan-style state
+            // transition that the RHI contract describes. Future incoherent
+            // Storage/Image usages must add their precise GL barrier bits when
+            // those usages enter the public contract.
+        }
     }
 
     void OpenGLCommandBuffer::BindPipeline(RHIPipelineState* pipeline)
@@ -129,8 +156,8 @@ namespace Lumina
         LM_GL_CALL(glDrawElements(
             topology,        // mode
             indexCount,      // count
-            GL_UNSIGNED_INT, // type -> Index Buffer ÔªËØÀàĞÍ
-            nullptr));       // indices -> Index Buffer ÖĞµÄ×Ö½ÚÆ«ÒÆÁ¿£¨´ÓÄÄ¸öÆ«ÒÆ¿ªÊ¼»æÖÆ, nullptr´ú±í´ÓÍ·¿ªÊ¼£©
+            GL_UNSIGNED_INT, // type -> Index Buffer å…ƒç´ ç±»å‹
+            nullptr));       // indices -> Index Buffer ä¸­çš„å­—èŠ‚åç§»é‡ï¼ˆä»å“ªä¸ªåç§»å¼€å§‹ç»˜åˆ¶, nullpträ»£è¡¨ä»å¤´å¼€å§‹ï¼‰
     }
 
 }

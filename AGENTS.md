@@ -7,7 +7,6 @@ Lumina ÊÇÒ»¸öÊ¹ÓÃ C++ ¿ª·¢µÄÏÖ´úÓÎÏ·ÒıÇæ£¬ºËĞÄÌØÉ«ÊÇ·ç¸ñ»¯äÖÈ¾£¨Stylized-Render£
 ±ØĞë£º
 
 - ÔÄ¶Á `docs/ARCHITECTURE.md`¡¢`docs/DESIGN.md`¡¢`docs/RULES.md`
-- Éú³É´úÂëÊ±·ç¸ñºÍÏÖÓĞ±£³ÖÒ»ÖÂ
 - ²é¿´Ïà¹Ø Milestone ÎÄµµ£¬Î»ÓÚ `docs/Lumina vx/Lumina vx RoadMap.md`¡¢`docs/Lumina vx/Milestone....md`
 - Àí½âµ±Ç°Ä£¿éµÄÖ°ÔğºÍÒÀÀµ¹ØÏµ
 - Ã÷È·¶ÔÏóµÄ ownership ºÍ lifetime

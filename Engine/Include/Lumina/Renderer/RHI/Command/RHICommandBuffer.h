@@ -1,6 +1,7 @@
 #pragma once
 #include "../Core/RHIDefinitions.h"
 #include <memory>
+#include <span>
 
 namespace Lumina
 {
@@ -24,6 +25,8 @@ namespace Lumina
         virtual void BeginRenderPass(const RenderPassBeginInfo& beginInfo) = 0;
 
         virtual void EndRenderPass() = 0;
+
+        virtual void ResourceBarrier(std::span<const ResourceBarrierDesc> barriers) = 0;
 
         virtual void BindPipeline(RHIPipelineState* pipeline) = 0;
 

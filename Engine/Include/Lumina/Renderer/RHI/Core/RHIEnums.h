@@ -71,6 +71,44 @@ namespace Lumina
         Texture3D
     };
 
+    // Creation capabilities are intentionally separate from ResourceUsage.
+    // A texture can support several capabilities while occupying exactly one
+    // usage/state at a particular point in a frame.
+    enum class TextureUsageFlags : unsigned int
+    {
+        None            = 0,
+        Sampled         = 1 << 0,
+        ColorAttachment = 1 << 1,
+        DepthAttachment = 1 << 2
+    };
+
+    LM_ENABLE_ENUM_FLAGS(TextureUsageFlags);
+
+    // Backend-independent state intent consumed by Render Graph and RHI.
+    // Storage and transfer states are deliberately deferred until Lumina has
+    // real passes that require those contracts.
+    enum class ResourceUsage
+    {
+        Undefined = 0,
+        ColorAttachmentWrite,
+        DepthAttachmentWrite,
+        ShaderRead,
+        Present
+    };
+
+    enum class AttachmentLoadOp
+    {
+        Load,
+        Clear,
+        DontCare
+    };
+
+    enum class AttachmentStoreOp
+    {
+        Store,
+        DontCare
+    };
+
     enum class PrimitiveTopology
     {
         Triangles,

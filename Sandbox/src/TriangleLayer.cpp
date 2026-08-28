@@ -144,13 +144,16 @@ namespace Lumina
         // RenderPass
         {
             RenderPassDesc desc;
-            desc.ClearColor = true;
-            desc.ClearDepth = true;
-            desc.ClearColorValue[0] = 0.05f;
-            desc.ClearColorValue[1] = 0.05f;
-            desc.ClearColorValue[2] = 0.05f;
-            desc.ClearColorValue[3] = 1.0f;
-            desc.ClearDepthValue = 1.0f;
+            desc.ColorAttachment.LoadOp = AttachmentLoadOp::Clear;
+            desc.ColorAttachment.StoreOp = AttachmentStoreOp::Store;
+            desc.ColorAttachment.ClearColorValue[0] = 0.05f;
+            desc.ColorAttachment.ClearColorValue[1] = 0.05f;
+            desc.ColorAttachment.ClearColorValue[2] = 0.05f;
+            desc.ColorAttachment.ClearColorValue[3] = 1.0f;
+
+            desc.DepthAttachment.LoadOp = AttachmentLoadOp::Clear;
+            desc.DepthAttachment.StoreOp = AttachmentStoreOp::Store;
+            desc.DepthAttachment.ClearDepthValue = 1.0f;
 
             m_RenderPass = device->CreateRenderPass(desc);
             LM_CORE_ASSERT(m_RenderPass, "Failed to create Triangle RenderPass.");

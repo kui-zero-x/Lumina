@@ -5,6 +5,7 @@
 #include "Lumina/Renderer/Backend/OpenGL/Resource/OpenGLSampler.h"
 #include "Lumina/Renderer/Backend/OpenGL/Pipeline/OpenGLDescriptorLayout.h"
 #include "Lumina/Renderer/Backend/OpenGL/Debug/OpenGLDebugMacros.h"
+#include "Lumina/Core/Utilities/Assert/Assert.h"
 
 namespace Lumina
 {
@@ -14,7 +15,7 @@ namespace Lumina
     {
         DescriptorLayoutDesc desc = m_Layout->GetDesc();
 
-        // ¸ù¾Ý DescriptorLayout ³õÊ¼»¯ m_Resources ËùÓÐ kay-value£ºbinding -> DescriptorResource
+        // æ ¹æ® DescriptorLayout åˆå§‹åŒ– m_Resources æ‰€æœ‰ kay-valueï¼šbinding -> DescriptorResource
         for (auto& ele : desc.Bindings)
         {
             DescriptorResource res{ ele.Type, nullptr, nullptr, nullptr };
@@ -29,6 +30,20 @@ namespace Lumina
 
     void OpenGLDescriptor::SetTexture(unsigned int binding, const std::shared_ptr<RHITexture>& texture)
     {
+        LM_CORE_ASSERT(texture, "Descriptor texture is null.");
+
+        auto resource = m_Resources.find(binding);
+        LM_CORE_ASSERT(resource != m_Resources.end(),
+            "Descriptor texture binding does not exist in the layout.");
+
+        if (resource->second.Type == DescriptorType::SampledTexture ||
+            resource->second.Type == DescriptorType::CombinedImageSampler)
+        {
+            LM_CORE_ASSERT(EnumHasFlag(texture->GetDescription().Usage,
+                TextureUsageFlags::Sampled),
+                "A sampled descriptor requires Sampled texture usage.");
+        }
+
         m_Resources[binding].Texture = texture;
     }
 

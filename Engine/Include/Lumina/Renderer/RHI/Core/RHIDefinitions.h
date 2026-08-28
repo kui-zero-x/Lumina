@@ -15,6 +15,7 @@ namespace Lumina
     class RHITexture;
     class RHIFrameBuffer;
     class RHIRenderPass;
+    class Resource;
     class DescriptorBinding;
 
     struct VertexAttribute
@@ -53,6 +54,8 @@ namespace Lumina
         PixelFormat Format = PixelFormat::RGBA8;
 
         TextureType Type = TextureType::Texture2D;
+
+        TextureUsageFlags Usage = TextureUsageFlags::None;
     };
 
     struct SamplerDesc
@@ -92,11 +95,11 @@ namespace Lumina
         PrimitiveTopology Topology = PrimitiveTopology::Triangles;
     };
 
-    struct RenderPassDesc
+    struct ColorAttachmentOperations
     {
-        bool ClearColor = true;
+        AttachmentLoadOp LoadOp = AttachmentLoadOp::Clear;
 
-        bool ClearDepth = true;
+        AttachmentStoreOp StoreOp = AttachmentStoreOp::Store;
 
         float ClearColorValue[4] =
         {
@@ -105,8 +108,33 @@ namespace Lumina
             0.0f,
             1.0f
         };
+    };
+
+    struct DepthAttachmentOperations
+    {
+        AttachmentLoadOp LoadOp = AttachmentLoadOp::Clear;
+
+        AttachmentStoreOp StoreOp = AttachmentStoreOp::Store;
 
         float ClearDepthValue = 1.0f;
+    };
+
+    struct RenderPassDesc
+    {
+        ColorAttachmentOperations ColorAttachment;
+
+        DepthAttachmentOperations DepthAttachment;
+    };
+
+    struct ResourceBarrierDesc
+    {
+        // The caller retains ownership. The referenced resource only needs to
+        // remain alive while the command buffer consumes this barrier batch.
+        Resource* Target = nullptr;
+
+        ResourceUsage Before = ResourceUsage::Undefined;
+
+        ResourceUsage After = ResourceUsage::Undefined;
     };
 
     struct RenderPassBeginInfo

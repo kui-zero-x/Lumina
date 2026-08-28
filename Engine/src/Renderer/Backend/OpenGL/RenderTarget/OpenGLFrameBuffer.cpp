@@ -61,6 +61,10 @@ namespace Lumina
         for (unsigned int i = 0; i < m_Description.ColorAttachments.size(); i++)
         {
             auto* texture = static_cast<OpenGLTexture*>(m_Description.ColorAttachments[i]);
+            LM_CORE_ASSERT(texture, "Color attachment texture is null.");
+            LM_CORE_ASSERT(EnumHasFlag(texture->GetDescription().Usage,
+                TextureUsageFlags::ColorAttachment),
+                "Framebuffer color attachment requires ColorAttachment texture usage.");
 
             LM_GL_CALL(glNamedFramebufferTexture(m_FrameBuffer, GL_COLOR_ATTACHMENT0 + i, texture->GetHandle(), 0));
         }
@@ -68,6 +72,9 @@ namespace Lumina
         if (m_Description.DepthAttachment)
         {
             auto* depth = static_cast<OpenGLTexture*>(m_Description.DepthAttachment);
+            LM_CORE_ASSERT(EnumHasFlag(depth->GetDescription().Usage,
+                TextureUsageFlags::DepthAttachment),
+                "Framebuffer depth attachment requires DepthAttachment texture usage.");
 
             LM_GL_CALL(glNamedFramebufferTexture(m_FrameBuffer, GL_DEPTH_STENCIL_ATTACHMENT, depth->GetHandle(), 0));
         }
